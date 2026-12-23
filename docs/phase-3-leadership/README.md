@@ -4,6 +4,8 @@
 
 **Objective:** Learn to manage people, establish accountability and create systems that produce results without depending on one individual.
 
+> 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 6](week-06-leadership-delegation.md) · [Week 7](week-07-operating-model.md)
+
 ---
 
 ## Week 6: Leadership and team management

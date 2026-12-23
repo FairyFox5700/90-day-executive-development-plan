@@ -4,6 +4,8 @@
 
 **Objective:** Learn to identify important problems, evaluate opportunities and create a strategy that connects business goals with actual execution.
 
+> 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 4](week-04-strategy-competitive-advantage.md) · [Week 5](week-05-strategic-execution-okrs.md)
+
 ---
 
 ## Week 4: Strategy and competitive advantage

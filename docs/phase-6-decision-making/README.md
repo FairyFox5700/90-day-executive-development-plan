@@ -4,6 +4,8 @@
 
 **Objective:** Improve your ability to make high-impact decisions with incomplete information and understand their long-term consequences.
 
+> 📖 **Full detailed lesson** (diagrams, worked examples, self-tests): [Week 12](week-12-decision-making-crisis.md)
+
 ---
 
 ## Week 12: Executive decisions and crisis management

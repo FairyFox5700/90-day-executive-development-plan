@@ -4,6 +4,8 @@
 
 **Objective:** Learn how to identify customer problems, validate business opportunities, create products and generate revenue. This is especially important for building a business that eventually operates without requiring constant founder involvement.
 
+> 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 8](week-08-customer-discovery.md) · [Week 9](week-09-gtm-pricing.md)
+
 ---
 
 ## Week 8: Customer discovery and market validation

@@ -4,6 +4,8 @@
 
 **Objective:** Understand how a business makes money, manages costs, evaluates investments and remains financially sustainable.
 
+> 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 1](week-01-financial-statements.md) · [Week 2](week-02-saas-unit-economics.md) · [Week 3](week-03-capital-allocation.md)
+
 ---
 
 ## Week 1: Understand how businesses work financially

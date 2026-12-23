@@ -4,6 +4,8 @@
 
 **Objective:** Learn to communicate business decisions, influence stakeholders and explain complex technical topics in terms of organizational value. Particularly important for someone moving from engineering towards executive positions.
 
+> 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 10](week-10-executive-communication.md) · [Week 11](week-11-stakeholder-negotiation.md)
+
 ---
 
 ## Week 10: Executive writing and presentations
