@@ -6,6 +6,8 @@
 
 > 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 6](week-06-leadership-delegation.md) · [Week 7](week-07-operating-model.md)
 
+![Flow diagram showing Phase 3's two-week arc: Week 6 builds the team structure, decision rights, and feedback practices; Week 7 builds the recurring operating cadences that keep the organization running without the founder touching every decision.](assets/phase3-hero-week06-week07.png)
+
 ---
 
 ## Week 6: Leadership and team management

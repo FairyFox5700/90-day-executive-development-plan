@@ -27,14 +27,7 @@ A traditional income statement (Week 1) tells you whether *last month* was profi
 
 SaaS unit economics exist to answer one question: **"For every customer we acquire, do we make more money from them over their lifetime than it cost us to acquire and serve them — and how fast do we get that money back?"**
 
-```mermaid
-flowchart LR
-    A["Acquire a customer\n(spend CAC)"] --> B["Serve the customer\n(incur COGS, variable costs)"]
-    B --> C["Customer pays\nmonthly/annually"]
-    C --> D["Customer eventually churns"]
-    D --> E["Total revenue collected\nover lifetime = LTV"]
-    E -->|"compare to"| A
-```
+![Flow diagram showing the SaaS customer lifecycle: acquire a customer by spending CAC, serve them incurring COGS, collect payments, until they eventually churn, at which point total revenue collected equals LTV which is compared back to CAC](assets/week02-customer-lifecycle-flow.png)
 
 ---
 
@@ -62,14 +55,9 @@ A single MRR number hides what's actually happening. Always decompose it:
 | **Churned MRR** | Customers who cancelled |
 | **Net New MRR** | New + Expansion − Contraction − Churned |
 
-```mermaid
-flowchart LR
-    Start["MRR at start\nof month"] --> New["+ New MRR"]
-    New --> Exp["+ Expansion MRR"]
-    Exp --> Con["− Contraction MRR"]
-    Con --> Churn["− Churned MRR"]
-    Churn --> End["= MRR at end\nof month"]
-```
+![Flow diagram of the MRR bridge: starting MRR plus new MRR plus expansion MRR minus contraction MRR minus churned MRR equals ending MRR](assets/week02-mrr-bridge.png)
+
+This "MRR bridge" view is far more useful operationally than a single net number: a healthy bridge shows New + Expansion comfortably outpacing Contraction + Churned, with a visible margin of safety. If the gap narrows over consecutive months, that's an earlier and more actionable warning signal than waiting for net MRR itself to go flat or negative.
 
 A company can have healthy *gross* new MRR but flat *net* MRR if churn and contraction are eating it alive — this is one of the most common things leadership misses when only looking at top-line revenue growth.
 
@@ -153,6 +141,8 @@ LTV = €20,000
 LTV : CAC = €20,000 : €1,000 = 20 : 1
 ```
 
+![Ratio bar chart comparing LTV of €20,000 against CAC of €1,000 for VerifAI, with a benchmark note explaining the healthy 3:1 to 5:1 range versus the actual 20:1 result](assets/week02-ltv-cac-ratio.png)
+
 | LTV:CAC ratio | Interpretation |
 |---|---|
 | < 1:1 | Losing money on every customer — unsustainable |
@@ -177,6 +167,8 @@ CAC Payback = 2.5 months
 | 12–18 months | Acceptable for enterprise SaaS with longer sales cycles |
 | > 18 months | Risky — growth consumes cash for a long time before paying for itself |
 
+![Table summarizing CAC payback period benchmarks: under 12 months excellent, 12-18 months acceptable, over 18 months risky, with VerifAI's actual 2.5-month payback highlighted](assets/week02-cac-payback-table.png)
+
 **2.5 months is very strong**, consistent with the unusually high LTV:CAC ratio above — both point to the same underlying signal: this illustrative model may be under-spending on acquisition relative to how profitable each customer is.
 
 ### 3.9 Monthly Operating Expenses (full picture)
@@ -190,6 +182,10 @@ CAC Payback = 2.5 months
 | MRR | 25,000 |
 | **Net result** | **−5,000 (operating loss)** |
 
+The waterfall below renders this same monthly P&L visually — MRR stepping down through infrastructure cost to gross profit, then through marketing and salaries to the net operating result.
+
+![Waterfall chart of VerifAI's monthly P&L at 50 customers: MRR of €25,000 down through infrastructure, gross profit, marketing, and salaries to a net operating loss of €5,000](assets/week02-monthly-pnl-waterfall.png)
+
 Even with excellent unit economics *per customer*, the company as a whole is **not yet profitable** at 50 customers — because fixed costs (salaries) haven't yet been covered by the gross profit generated. This is the single most important reconciliation in this week's lesson: **great unit economics and a company-level operating loss can coexist, and usually do, at an early stage.** The question becomes how many more customers at this same economics it takes to break even:
 
 ```
@@ -200,6 +196,28 @@ Break-even customers = Fixed Costs / Gross Profit per Customer
 ```
 
 At 50 customers today vs. ~63 needed to break even, VerifAI needs roughly **13 more customers** (a 26% increase) to reach operating break-even at current pricing and cost structure — useful context for Week 3's capital allocation decisions.
+
+### 3.10 Sensitivity Deep-Dive — Three Scenarios Compared
+
+The practical assignment asks what happens under two stress scenarios: a 40% increase in infrastructure cost, and churn doubling to 4%. Working the actual arithmetic for each, rather than just describing it qualitatively, is the point of this deep-dive.
+
+**Scenario B — Infrastructure cost +40% (€100 → €140/customer):**
+```
+Gross Margin = (€500 − €140) / €500 = €360 / €500 = 72%
+LTV = €500 × 72% × 50 months = €360 × 50 = €18,000   (down from €20,000, a 10% drop)
+```
+
+**Scenario C — Churn doubles (2% → 4%):**
+```
+Average Lifetime = 1 / 0.04 = 25 months            (down from 50 months)
+LTV = €500 × 80% × 25 months = €400 × 25 = €10,000  (down from €20,000, a 50% drop)
+```
+
+The chart below compares gross margin % and LTV (in €000s) across all three scenarios side by side.
+
+![Bar chart comparing gross margin percentage and LTV in thousands of euros across three scenarios: base case, plus 40 percent infrastructure cost, and 2x churn](assets/week02-scenario-comparison.png)
+
+**The asymmetry is the key insight:** a 40% increase in a *cost* line (infrastructure) only erodes LTV by 10%, but a 2x increase in *churn* erodes LTV by 50% — a full order of magnitude more damaging. This single comparison answers the assignment's question "should you prioritize acquiring customers or retaining existing customers?" with hard numbers: **retention economics dominate cost economics** for this business. A management team that spends its attention primarily on squeezing infrastructure costs while ignoring a creeping churn rate is optimizing the wrong lever.
 
 ---
 
@@ -229,14 +247,34 @@ In VerifAI's case, if there were a 3% payment processing fee and a 10% sales com
 
 ### 5.2 Why churn compounds
 
-A business with 2% monthly churn loses **~22% of its customer base annually** even with zero new sales (compounding: 0.98^12 ≈ 0.78). This means new customer acquisition isn't just about *growth* — a large fraction of it is simply **replacing what leaked out**.
+A business with 2% monthly churn loses **~22% of its customer base annually** even with zero new sales (compounding: 0.98^12 ≈ 0.785 retained, i.e. a 21.5% annual loss). This means new customer acquisition isn't just about *growth* — a large fraction of it is simply **replacing what leaked out**.
 
-```mermaid
-flowchart TD
-    M1["Month 1: 50 customers"] -->|"2% churn\n+5 new"| M2["Month 2: ~54 customers"]
-    M2 -->|"2% churn\n+5 new"| M3["Month 3: ~58 customers"]
-    M3 -->|"..."| MN["Compounding over 12 months"]
+The chart below models this precisely over 12 months for VerifAI, comparing the actual trajectory (starting at 50 customers, 2% monthly churn, +5 new customers/month) against a reference line showing what would happen with zero new sales at the same churn rate.
+
+![Line chart showing customer count over 12 months: one line starting at 50 customers growing to roughly 93 with 2% monthly churn and 5 new customers added each month, versus a reference line showing the same churn with zero new sales declining to roughly 39](assets/week02-compounding-churn.png)
+
 ```
+With 5 new customers/month: 50 → ~54 → ~58 → ~62 → ... → ~93 by Month 12
+Zero new sales (reference):  50 → ~49 → ~48 → ~47 → ... → ~39 by Month 12  (= 50 × 0.98^12 ≈ 39.2)
+```
+
+### 5.2.1 Deep Dive — Cohort Retention
+
+A single blended churn number hides *when* customers leave. A **cohort retention** view tracks a group of customers who joined in the same month and follows what % of that specific group is still active N months later — this is the technique behind every serious SaaS retention analysis.
+
+**Worked example:** VerifAI's January cohort has 10 new customers. If the company observes:
+
+| Month since joining | % of cohort still active | Customers remaining (of 10) |
+|---|---:|---:|
+| 0 (joined) | 100% | 10.0 |
+| 3 | 94% | 9.4 |
+| 6 | 89% | 8.9 |
+| 12 | 78% | 7.8 |
+| 24 | 61% | 6.1 |
+
+Notice the 12-month figure (78%) lines up almost exactly with the blended 0.98^12 ≈ 78.5% computed above — a useful sanity check that the blended churn assumption is consistent with cohort-level behavior. **Why cohort analysis matters beyond the sanity check:** if a *later* cohort (say, customers who joined in June) retains worse than the January cohort at the same age (e.g., only 70% at 12 months instead of 78%), that's an early warning that something has changed — pricing, onboarding quality, product-market fit for newer segments — well before it shows up in a single blended company-wide churn number, because newer cohorts are still a small fraction of the total base.
+
+---
 
 ### 5.3 Net Revenue Retention (NRR)
 
@@ -271,6 +309,16 @@ Then answer, in writing, with numbers to back up each answer:
 
 ---
 
+## 📕 Common Mistakes
+
+- **Computing CAC from marketing spend alone.** As noted in Section 3.4, CAC must be fully loaded — sales salaries, commissions, and tools belong in the numerator, not just ad spend.
+- **Using raw revenue instead of gross-margin-adjusted revenue in LTV.** This overstates how profitable a customer actually is and makes CAC comparisons misleading (Section 3.6).
+- **Treating a single blended churn rate as the whole story.** As the cohort retention deep-dive shows, blended churn can mask a *newer* cohort that is retaining far worse than older ones.
+- **Reacting to cost increases more aggressively than retention declines.** The sensitivity deep-dive in Section 3.10 shows a 2x churn increase is roughly 5x more damaging to LTV than a 40% infrastructure cost increase — many teams instinctively do the opposite and over-index on cost-cutting.
+- **Confusing LTV:CAC health with CAC payback health.** A business can have an excellent LTV:CAC ratio and still be cash-constrained if payback period is long — always look at both together (Self-Test Q5 below).
+
+---
+
 ## ✅ Self-Test
 
 1. Why are usage-based and one-time fees typically excluded from MRR?
@@ -278,6 +326,9 @@ Then answer, in writing, with numbers to back up each answer:
 3. Why does the LTV formula use gross margin instead of raw revenue?
 4. A company has LTV:CAC of 1.5:1. Is this healthy? What should it do?
 5. What's the difference between what CAC payback tells you and what LTV:CAC tells you?
+6. What is a cohort retention table, and why is it more informative than a single blended churn rate?
+7. Using the sensitivity deep-dive numbers, which hurts LTV more in percentage terms: a 40% increase in infrastructure cost, or churn doubling — and what does that imply about where management attention should go?
+8. What does Net Revenue Retention (NRR) measure, and what does an NRR above 100% imply about a company's existing customer base?
 
 <details>
 <summary><b>Click to reveal answers</b></summary>
@@ -287,6 +338,9 @@ Then answer, in writing, with numbers to back up each answer:
 3. Because LTV should represent the *profit* generated by a customer, not top-line revenue — comparing gross-margin-adjusted LTV to CAC (a cost) is an apples-to-apples profitability comparison.
 4. Not healthy — below the 3:1 benchmark. The company should raise prices, reduce CAC (more efficient channels), improve retention (which raises lifetime and therefore LTV), or some combination, before scaling spend further.
 5. LTV:CAC tells you whether a customer is profitable *over their full lifetime* (a long-term health metric); CAC payback tells you how quickly you recover the cash spent to acquire them (a short-term cash/runway metric). A business can have a great LTV:CAC ratio but a dangerously long payback period if most of the value is realized far in the future.
+6. A cohort retention table tracks the % of a specific group of customers (who joined in the same period) still active N months later. It's more informative than blended churn because it reveals whether *newer* cohorts are retaining better or worse than older ones — an early signal of changing product-market fit, pricing, or onboarding quality that a single blended number hides until it's already affected the whole base.
+7. Churn doubling drops LTV by 50% (€20,000 → €10,000); the 40% infra cost increase drops LTV by only 10% (€20,000 → €18,000) — roughly 5x more damaging. This implies retention/churn deserves materially more management attention than cost-cutting at the margin, for this cost structure.
+8. NRR measures how much revenue the *existing* customer base generates this period compared to the same period prior, including expansion and contraction/churn, but excluding new customers. NRR above 100% means the existing base alone is growing in value even with zero new sales — one of the strongest possible signals of product stickiness and pricing power.
 
 </details>
 

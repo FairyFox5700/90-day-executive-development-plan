@@ -6,6 +6,8 @@
 
 > 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 8](week-08-customer-discovery.md) · [Week 9](week-09-gtm-pricing.md)
 
+![Flow diagram showing Week 8 (customer discovery: segment the market, find the real problem, meet the ICP) leading into Week 9 (GTM and pricing: position the product, price the tiers, launch in 90 days)](assets/phase4-hero-week08-week09.png)
+
 ---
 
 ## Week 8: Customer discovery and market validation

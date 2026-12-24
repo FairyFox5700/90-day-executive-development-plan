@@ -6,6 +6,8 @@
 
 > 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 10](week-10-executive-communication.md) · [Week 11](week-11-stakeholder-negotiation.md)
 
+![Phase 5 flows from Week 10 — Executive Writing and Presentations, structuring a compelling top-down recommendation — to Week 11 — Stakeholder Management and Negotiation, defending and adapting that recommendation under real stakeholder pressure](assets/phase5-hero-week10-week11.png)
+
 ---
 
 ## Week 10: Executive writing and presentations

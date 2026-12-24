@@ -6,6 +6,8 @@
 
 > 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 4](week-04-strategy-competitive-advantage.md) · [Week 5](week-05-strategic-execution-okrs.md)
 
+![Flow diagram showing Phase 2 progressing from Week 4, diagnosing the market and articulating a real strategy, to Week 5, translating that strategy into OKRs, priorities, and a review cadence](assets/phase2-hero-week04-week05.png)
+
 ---
 
 ## Week 4: Strategy and competitive advantage

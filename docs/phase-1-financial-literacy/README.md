@@ -4,6 +4,8 @@
 
 **Objective:** Understand how a business makes money, manages costs, evaluates investments and remains financially sustainable.
 
+![Flow diagram summarizing the three-week progression of Phase 1: Week 1 reads the three financial statements, Week 2 masters SaaS unit economics, Week 3 allocates capital across competing investments](assets/phase1-week-progression.png)
+
 > 📖 **Full detailed lessons** (diagrams, worked examples, self-tests): [Week 1](week-01-financial-statements.md) · [Week 2](week-02-saas-unit-economics.md) · [Week 3](week-03-capital-allocation.md)
 
 ---

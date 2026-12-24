@@ -16,6 +16,7 @@
 | 4 | Measure organizational **productivity** meaningfully |
 | 5 | Recognize and reduce the cost of excessive meetings and unclear ownership |
 | 6 | Scale teams without unnecessary bureaucracy |
+| 7 | Understand **Conway's Law** and why structure shapes architecture |
 
 **Time budget:** 3 hours
 
@@ -27,16 +28,9 @@
 
 Andrew Grove, former CEO of Intel, famously applied manufacturing production-line thinking to knowledge work. A manufacturing line's throughput is governed by its **slowest step (the bottleneck)** — speeding up any other step does nothing for overall output until the bottleneck itself is addressed.
 
-```mermaid
-flowchart LR
-    A["Idea / Request"] --> B["Design Review\n(2-week queue)"]
-    B --> C["Engineering Build\n(1 week)"]
-    C --> D["QA / Eval\n(3 days)"]
-    D --> E["Deploy\n(1 day)"]
-    style B fill:#f99,stroke:#900,stroke-width:2px
-```
+![Flow diagram of a feature's delivery pipeline: Idea/Request flows to Design Review (shown in red/coral as the bottleneck, with a two-week queue), then Engineering Build (one week), QA/Eval (three days), and Deploy (one day), all shown in teal.](assets/week07-bottleneck-example.png)
 
-In this example, **Design Review** is the bottleneck (2-week queue vs. days for everything else). Hiring more engineers to speed up the "Engineering Build" step would not meaningfully improve overall delivery time — the organization's real constraint is review capacity or review process design.
+In this example, **Design Review** is the bottleneck (2-week queue vs. days for everything else) — which is why it's rendered in a different color from the rest of the pipeline in the diagram above. Hiring more engineers to speed up the "Engineering Build" step would not meaningfully improve overall delivery time — the organization's real constraint is review capacity or review process design.
 
 ### 1.2 How to find your actual bottleneck
 
@@ -57,25 +51,26 @@ An **operating model** is the set of recurring rhythms (meetings, reviews, proce
 
 ### 2.1 VerifAI's operating model
 
-| Process | Purpose | Participants | Required Information | Decision Owner | Expected Output | Success Metric |
-|---|---|---|---|---|---|---|
-| **Weekly Leadership Meeting** | Surface and resolve cross-team blockers; align on near-term priorities | CEO, CTO, Head of Sales, Head of Product | Updated KR status, top 3 blockers per function | CEO (for company-wide trade-offs); function heads (for their own domain) | List of unblocked decisions, updated priority list | Meeting consistently runs ≤ 45 min; blockers resolved within 1 week of being raised |
-| **Monthly Business Review (MBR)** | Review financial and operational health against plan | Executive team, board observer (optional) | Updated MRR/ARR, churn, CAC payback, burn rate, pipeline, hiring plan vs. actuals | CEO | Written summary of health vs. plan, any re-forecast needed | MBR deck prepared in under 2 hours using templated, pre-existing dashboards (not built from scratch each month) |
-| **Quarterly Strategy Review** | Revisit the Week 4/5 strategy and OKRs; decide whether to persist, pivot, or adjust | Full executive team, optionally board | OKR results, market/competitive changes, customer feedback themes | CEO + executive team (consensus, CEO breaks ties) | Updated/reconfirmed OKRs for next quarter | Clear, written rationale for any OKR that was dropped or changed, not silently abandoned |
-| **Engineering Review Process** | Maintain architecture quality and knowledge sharing across teams | Principal engineer, engineering leads, relevant contributors | Design docs circulated 48h in advance | Principal engineer (architecture standards); proposing team (implementation details) | Approved/rejected design decision with written rationale | % of major changes with a design doc reviewed before implementation starts |
-| **Product Prioritization Process** | Decide what gets built next, balancing customer requests, strategy, and technical debt | Product manager, engineering leads, (customer input via sales/CS) | Scored backlog (using Week 5's prioritization matrix), capacity estimate | Product manager (accountable), informed by engineering leads | Ranked roadmap for the next 4–6 weeks | Roadmap items ship within 20% of estimated timeline |
-| **Incident Management Process** | Restore service quickly and learn from failures without blame | On-call engineer, incident commander, affected team lead | Monitoring alerts, runbooks | Incident commander (during incident); engineering lead (for the postmortem/fix) | Resolved incident + written blameless postmortem within 5 business days | Mean time to resolution (MTTR); % of incidents with a completed postmortem |
+![Table summarizing VerifAI's six recurring operating processes — Weekly Leadership Meeting, Monthly Business Review, Quarterly Strategy Review, Engineering Review Process, Product Prioritization Process, and Incident Management Process — with purpose, participants, decision owner, and success metric for each.](assets/week07-operating-model-table.png)
+
+*(The table above condenses the full specification to five columns for readability; the "Required Information" column for each process is detailed in the text below.)*
+
+| Process | Required Information |
+|---|---|
+| Weekly Leadership Meeting | Updated KR status, top 3 blockers per function |
+| Monthly Business Review (MBR) | Updated MRR/ARR, churn, CAC payback, burn rate, pipeline, hiring plan vs. actuals |
+| Quarterly Strategy Review | OKR results, market/competitive changes, customer feedback themes |
+| Engineering Review Process | Design docs circulated 48h in advance |
+| Product Prioritization Process | Scored backlog (using Week 5's prioritization matrix), capacity estimate |
+| Incident Management Process | Monitoring alerts, runbooks |
+
+Each of the six processes above has a single named decision owner — not a committee, and not "the team." This mirrors the decision-rights discipline from Week 6: a process without a clear owner tends to either stall (nobody feels empowered to close it out) or sprawl (everyone weighs in, nobody decides).
 
 ### 2.2 The cadence hierarchy
 
-```mermaid
-flowchart TD
-    W["Weekly: Leadership Meeting\n(tactical, short-cycle)"] --> M["Monthly: Business Review\n(operational health check)"]
-    M --> Q["Quarterly: Strategy Review\n(re-confirm or adjust direction)"]
-    Q --> Y["Annual: Full Strategy &\nOKR Reset (Weeks 4-5 process)"]
-```
+![Pyramid diagram showing the cadence hierarchy from top to bottom: Weekly Leadership Meeting (tactical, short-cycle) at the top, then Monthly Business Review, then Quarterly Strategy Review, and Annual Strategy and OKR Reset at the base.](assets/week07-cadence-hierarchy.png)
 
-Each cadence should feed the next: weekly tactical issues should surface patterns reviewed monthly; monthly operational trends should inform the quarterly strategic check-in; the quarterly reviews roll up into the annual reset. Without this nesting, organizations tend to either over-index on tactical firefighting (never stepping back to ask if the strategy itself is still right) or over-index on strategic planning disconnected from operational reality.
+Each cadence should feed the next: weekly tactical issues should surface patterns reviewed monthly; monthly operational trends should inform the quarterly strategic check-in; the quarterly reviews roll up into the annual reset. Without this nesting, organizations tend to either over-index on tactical firefighting (never stepping back to ask if the strategy itself is still right) or over-index on strategic planning disconnected from operational reality. The pyramid shape above is deliberate: there should be many weekly meetings for every one annual reset — if the ratio inverts, an organization is spending more time re-planning than executing.
 
 ---
 
@@ -95,7 +90,9 @@ Meeting Cost (annual) = Number of attendees × Meeting length (hours) × Frequen
 Cost = 8 × 1 × 52 × €75 = €31,200 per year
 ```
 
-This single recurring meeting costs more than many software tools or a part-time contractor — a fact rarely surfaced because meeting cost is "invisible" compared to a line-item invoice. Applying this lens to every recurring meeting is a useful (if uncomfortable) exercise for any leadership team.
+![Bar chart comparing the €31,200 annual cost of one weekly one-hour meeting with 8 attendees against three illustrative alternative uses of the same budget: a part-time contractor, an annual SOC 2 audit, and three months of cloud infrastructure.](assets/week07-meeting-cost-opportunity.png)
+
+This single recurring meeting costs more than many software tools or a part-time contractor — a fact rarely surfaced because meeting cost is "invisible" compared to a line-item invoice. The chart above makes this concrete: €31,200 is roughly in the same range as a part-time contractor's annual cost, an external SOC 2 compliance audit, or three months of cloud infrastructure spend. None of these alternative uses are "better" in the abstract — the exercise is not to conclude that the meeting should be cancelled, but to force the same budget-allocation discipline onto meeting time that a leadership team would automatically apply to any other line item of equivalent size. This is the same capital-allocation lens from Week 3 applied to time instead of money: every recurring commitment of a scarce resource should be able to justify itself against the next-best alternative use of that resource.
 
 ### 3.2 Unclear ownership — the silent tax
 
@@ -114,26 +111,42 @@ When no single person is accountable for a decision or process (violating the RA
 
 For every recurring activity, ask three questions in order:
 
-```mermaid
-flowchart TD
-    A["Recurring activity"] --> Q1{"Can it be\nELIMINATED entirely\nwithout harm?"}
-    Q1 -->|"Yes"| STOP["Stop doing it"]
-    Q1 -->|"No"| Q2{"Can it be\nAUTOMATED?"}
-    Q2 -->|"Yes"| AUTO["Build/buy automation"]
-    Q2 -->|"No"| Q3{"Can it be\nDELEGATED to someone\nbetter positioned\n(cheaper, closer to\nthe work, developing\nthem)?"}
-    Q3 -->|"Yes"| DEL["Delegate with clear\nownership (Week 6)"]
-    Q3 -->|"No"| KEEP["Keep doing it personally,\nbut review again next quarter"]
-```
+![Decision tree branching from "Recurring activity" into four outcomes: Eliminate (stop doing it) in red, Automate (build or buy automation) in teal, Delegate (assign clear ownership) in gold, and Keep (review next quarter) in slate gray.](assets/week07-automate-delegate-eliminate.png)
+
+The ordering of the three questions matters: always ask "can this be eliminated?" before "can this be automated?" — automating a low-value activity just makes a wasteful process run faster and more invisibly, instead of removing the waste entirely. Only once elimination and automation are ruled out should delegation be considered, since delegating a task that shouldn't exist at all just moves the waste onto someone else's plate.
 
 ### 4.1 Worked example — five activities to automate, delegate, or eliminate at VerifAI
 
-| Activity | Current state | Decision | Rationale |
-|---|---|---|---|
-| CEO manually reviewing every expense report under €500 | Weekly, ~1 hour | **Eliminate** | Low-value control for low-dollar amounts; replace with a simple policy + spot-check audit |
-| Weekly all-hands status update slide built manually | 2 hours/week by Chief of Staff | **Automate** | Pull live metrics from existing dashboards into a templated deck automatically |
-| New customer onboarding checklist run manually by CS | 3 hours per new customer | **Automate** | Build a repeatable onboarding workflow/checklist tool |
-| Principal engineer personally reviewing all PRs across all 3 teams | Daily, significant time | **Delegate** | Establish team-level senior reviewers for routine PRs; principal engineer reviews only cross-team architecture changes |
-| CTO personally handling all customer escalations | As-needed, unpredictable, high interrupt cost | **Delegate** | Establish an escalation process (Week 6) with a clear owner (e.g., Head of Customer Success) and defined criteria for when CTO involvement is actually required |
+![Table of five worked example activities from VerifAI with their current state, the automate/delegate/eliminate decision, and the rationale — covering expense report review, an all-hands status slide, customer onboarding, PR review, and customer escalations.](assets/week07-five-activities-worked-example.png)
+
+---
+
+## 5. Conway's Law — Why Structure Shapes Architecture
+
+**Conway's Law (Melvin Conway, 1967):** "Organizations which design systems... are constrained to produce designs which are copies of the communication structures of these organizations." In plain terms: **the shape of the system you build will tend to mirror the shape of the team that builds it**, whether or not anyone intends this.
+
+**Why this happens:** interfaces between software modules require coordination between the people who own each module. Coordination is easy within a team (shared context, frequent informal communication, a single decision owner) and comparatively expensive across teams (scheduling, documentation, translation of context, waiting for the other team's priorities to align). Engineers and teams unconsciously route around the expensive coordination — which means module boundaries tend to settle along team boundaries, not along the theoretically optimal technical seams.
+
+**Concrete implications for a scaling AI company:**
+
+| Organizational structure | Likely resulting architecture |
+|---|---|
+| One team owns "AI Platform" end-to-end (model serving, evaluation, data pipeline) | A relatively monolithic AI platform service, because the team that owns it all has no internal coordination tax forcing a clean split |
+| Three separate teams own model serving, evaluation, and data pipeline respectively | Three more clearly separated services/APIs, because each team will naturally draw a boundary where its own coordination cost with the other teams is lowest |
+| A single "full-stack" team owns both the customer-facing product and the underlying eval engine | A tightly coupled product and engine, often with few enforced boundaries, because nothing forces the team to formalize an internal interface |
+| Platform and application teams split with a hard reporting line and a formal API contract between them | A genuinely decoupled platform, because the interface has to be explicit enough to survive two different managers and two different roadmaps |
+
+**Why this matters when scaling teams:** if a CTO reorganizes the team structure without thinking about Conway's Law, the *system* architecture will eventually be dragged into the shape of the *new* org chart — sometimes for the better (forcing overdue decoupling), but often at real cost (breaking previously clean boundaries, or creating new integration overhead that didn't exist before). The practical takeaway is to make organizational design and system architecture design the same conversation, not two separate ones: when splitting a team, ask what interface the split will force into existence, and make sure that interface is the one you actually want. This is sometimes called the "inverse Conway maneuver" — deliberately structuring teams around the architecture you want, rather than discovering after the fact what architecture your team structure produced.
+
+---
+
+## ⚠️ Common Mistakes
+
+- **Speeding up the wrong stage.** Teams often "fix" the stage that feels busiest or most visible (e.g., engineering build) rather than measuring actual queue time at each stage — which usually means effort goes into a stage that was never the real constraint.
+- **Treating every recurring meeting as permanently justified.** Once a meeting is on the calendar, it rarely gets re-evaluated. Apply the annual cost formula periodically, not just once, and be willing to cancel or shrink meetings whose value has genuinely declined.
+- **Automating a process that should have been eliminated.** Automation locks in the current process's logic, making it harder to question later — always ask "should this exist at all?" before "how do we make this faster?"
+- **Reorganizing teams without considering Conway's Law.** Splitting or merging teams for headcount or reporting-line reasons alone, without asking what system boundaries the new structure will force, routinely produces accidental architecture debt that takes quarters to unwind.
+- **Confusing "no meeting" with "no bureaucracy."** Scaling without unnecessary bureaucracy does not mean minimizing structure — it means making sure every recurring process earns its keep with a clear owner, purpose, and success metric, as in Section 2.1. Removing structure that is actually load-bearing just moves the coordination cost somewhere less visible (usually onto one overloaded person).
 
 ---
 
@@ -151,8 +164,9 @@ Required processes to define:
 
 Then:
 - Map one real (or realistic) end-to-end workflow and identify its actual bottleneck using the method in Section 1.2.
-- Calculate the annual cost of one recurring meeting in your organization (real or hypothetical) using the formula in Section 3.1, and decide whether it's justified.
+- Calculate the annual cost of one recurring meeting in your organization (real or hypothetical) using the formula in Section 3.1, and decide whether it's justified — and if not, name one concrete alternative use for that same budget.
 - Identify **five activities** that should be automated, delegated, or eliminated, following the structure in Section 4.1.
+- **Conway's Law audit:** pick one real or hypothetical team boundary in your organization and describe the system/architecture boundary it has produced (or would produce). Is that the boundary you actually want? If not, describe the "inverse Conway maneuver" you'd apply — i.e., how you'd restructure the team to force the architecture you actually want.
 
 **Deliverable:** `portfolio/07-company-operating-model.pdf`
 
@@ -165,6 +179,9 @@ Then:
 3. What are the three questions to ask, in order, about any recurring organizational activity?
 4. Give an example of a symptom that typically indicates unclear decision ownership.
 5. Why should cadences (weekly → monthly → quarterly → annual) be explicitly nested rather than independent?
+6. State Conway's Law in your own words, and explain why coordination cost is the underlying mechanism.
+7. What is the "inverse Conway maneuver," and why would a leader deliberately use it?
+8. Why should "eliminate" always be considered before "automate" for a recurring activity?
 
 <details>
 <summary><b>Click to reveal answers</b></summary>
@@ -174,6 +191,9 @@ Then:
 3. Can it be eliminated? If not, can it be automated? If not, can it be delegated?
 4. The same decision being re-discussed repeatedly without resolution, work stalling on an unclear approval, blame-shifting after failures, or inconsistent answers given to customers by different staff.
 5. Because tactical (weekly) issues should surface patterns that inform operational (monthly) reviews, which in turn should inform whether the strategy itself (quarterly/annual) is still correct — without this nesting, organizations either drown in firefighting disconnected from strategy, or plan strategically without ever correcting course based on real operational signal.
+6. Conway's Law says the architecture of a system tends to mirror the communication/reporting structure of the organization that builds it. The mechanism is coordination cost: boundaries that are cheap to coordinate across (within a team) get merged or left ambiguous, while boundaries that are expensive to coordinate across (between teams/managers) get formalized into explicit interfaces — so the system's module boundaries end up tracking the org chart's boundaries, not necessarily the technically ideal ones.
+7. The inverse Conway maneuver is deliberately designing the team structure first, around the system architecture you actually want, so that the natural coordination-cost pressure from Conway's Law pushes the system toward that target architecture rather than an accidental one. A leader would use it when planning a reorg or a new initiative, to avoid discovering the resulting architecture only after the fact.
+8. Because automating a process makes it faster and more durable/invisible, which locks in its current logic and makes it harder to question later — if the activity provides no real value, eliminating it removes the waste entirely, while automating it just makes the waste run on its own.
 
 </details>
 
@@ -184,12 +204,13 @@ Then:
 - ***High Output Management*** — revisit the chapters on production/throughput thinking and management leverage.
 - [Amazon Leadership Principles](https://www.amazon.jobs/content/en/our-workplace/leadership-principles) — a widely studied real-world example of codified operating principles at scale.
 - [re:Work by Google](https://rework.withgoogle.com/) — guides on effective meetings and decision-making processes.
+- Melvin E. Conway, *"How Do Committees Invent?"* (1968) — the original paper describing what became known as Conway's Law.
 
 ---
 
 ## 🏁 Phase 3 Milestone Check
 
-By completing Weeks 6–7, you should be able to: design team structures and decision-rights matrices; give structured, specific feedback; identify real organizational bottlenecks (not assumed ones); design a coherent operating cadence; and systematically reduce organizational waste through automate/delegate/eliminate analysis.
+By completing Weeks 6–7, you should be able to: design team structures and decision-rights matrices; give structured, specific feedback; distinguish accountability from blame; identify real organizational bottlenecks (not assumed ones); design a coherent operating cadence; systematically reduce organizational waste through automate/delegate/eliminate analysis; and anticipate how a team restructuring will reshape system architecture via Conway's Law.
 
 **Reassess yourself (see [TRACKER.md](../../TRACKER.md)):** Leadership — baseline 2/5, target 3/5.
 

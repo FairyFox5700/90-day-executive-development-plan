@@ -25,19 +25,15 @@
 
 Engineers are trained to communicate **bottom-up**: context, data, analysis, and only at the end, a conclusion. This mirrors how the work was actually done, but it is exactly backwards for executive audiences, who have limited time and need to decide whether to keep listening.
 
-```mermaid
-flowchart LR
-    subgraph Engineer["Engineering-style communication (bottom-up)"]
-      direction LR
-      E1["Context"] --> E2["Data"] --> E3["Analysis"] --> E4["Conclusion\n(at the very end)"]
-    end
-    subgraph Executive["Executive-style communication (top-down)"]
-      direction LR
-      X1["Conclusion /\nRecommendation\n(stated FIRST)"] --> X2["Key supporting\narguments (2-4)"] --> X3["Supporting data,\navailable on request"]
-    end
-```
+![Engineering-style communication flows bottom-up: Context, then Data, then Analysis, with the Conclusion only arriving at the very end](assets/week10-bottomup-flow.png)
+
+The engineering-style sequence above is how most technical work actually happens — and it is exactly the wrong order to present it in to an executive, because the one thing they need (the conclusion) is withheld until last.
+
+![Executive-style communication flows top-down: the Conclusion or Recommendation is stated first, followed by 2-4 key supporting arguments, with supporting data available on request](assets/week10-topdown-flow.png)
 
 **Why this matters practically:** an executive or board member may only have 90 seconds of genuine attention before being pulled into the next issue. If the recommendation is buried in paragraph six, it may never be read. Leading with the conclusion is not a stylistic preference — it is a response to how executives' time and attention actually work.
+
+> **⚠️ Common Mistake:** Treating "top-down" as simply "shorter." Top-down is a *reordering*, not a compression — the supporting arguments and data still need to exist and be rigorous; they just move from the front of the document to a defensible, available-on-request position behind the headline. Executives who sense that a confident headline is **not** backed by real evidence lose trust fast, so never let top-down structure become a substitute for having done the analysis.
 
 ---
 
@@ -45,16 +41,9 @@ flowchart LR
 
 ### 2.1 Core structure
 
-```mermaid
-flowchart TD
-    TOP["Main Message /\nRecommendation"]
-    TOP --> A1["Supporting Argument 1"]
-    TOP --> A2["Supporting Argument 2"]
-    TOP --> A3["Supporting Argument 3"]
-    A1 --> D1["Data / Evidence"]
-    A2 --> D2["Data / Evidence"]
-    A3 --> D3["Data / Evidence"]
-```
+Every pyramid has a main message at the top, 2–4 supporting arguments beneath it, and the underlying data/evidence for each argument at the base — the figure below renders this structure using VerifAI's own Q1 investment recommendation as the worked example, so you can see the abstract shape and a real instance of it in a single image.
+
+![The Pyramid Principle applied to VerifAI's investment case: the main message "Invest €200,000 in Q1 to build the AI evaluation platform" sits at the top, branching down into three supporting arguments — strategic fit, strong ROI, and manageable risk — each with a short evidence note](assets/week10-pyramid-principle.png)
 
 **The rule:** every level of the pyramid should be a logical grouping that fully supports the level above it — and ideally the supporting arguments should be **mutually exclusive, collectively exhaustive (MECE)**: no overlap between arguments, and nothing important left out.
 
@@ -131,6 +120,12 @@ Every technical concept has a business consequence — the skill is making that 
 
 **The translation pattern to internalize:** *[Technical capability] → [operational or financial mechanism it changes] → [business outcome stakeholders actually care about: revenue, cost, risk, or speed].* Skipping the middle mechanism is what makes translations feel vague; including it is what makes them credible to a skeptical executive.
 
+![Table of five technical-to-business translation examples: caching, horizontal scaling, agent evaluation, RAG, and observability, each paired with its plain-language business explanation](assets/week10-translation-table.png)
+
+The rendered table above is the clean, presentation-ready version of the same five translations — this is the format you should use directly in Assignment A's executive summary or Assignment C's slide 3, rather than pasting a markdown table into a slide deck.
+
+> **⚠️ Common Mistake:** Translating to a vague benefit ("this will make things better" / "this improves efficiency") instead of a *specific, falsifiable* business outcome. A credible translation names a mechanism and, where possible, a number or direction of change (e.g., "reduces average incident diagnosis time from 4 hours to 30 minutes") — vague translations are a tell that the speaker hasn't actually worked out the business impact, and skeptical executives notice.
+
 ---
 
 ## 5. Assignment C: The Five-Slide Executive Presentation
@@ -143,15 +138,22 @@ Every technical concept has a business consequence — the skill is making that 
 | **4. Investment and risks** | What it costs and what could go wrong | Cost, timeline, top 2–3 risks with mitigation |
 | **5. Recommendation** | The direct ask | One clear sentence; what decision/approval you need, by when |
 
-```mermaid
-flowchart LR
-    S1["Slide 1\nProblem & Opportunity"] --> S2["Slide 2\nBusiness Impact"]
-    S2 --> S3["Slide 3\nProposed Solution"]
-    S3 --> S4["Slide 4\nInvestment & Risks"]
-    S4 --> S5["Slide 5\nRecommendation"]
-```
+![The five-slide executive presentation structure flows top to bottom: Problem and Opportunity, then Business Impact, then Proposed Solution, then Investment and Risks, and finally Recommendation](assets/week10-five-slide-structure.png)
 
 **Design discipline:** each slide should have **one** main point, expressible in a single headline sentence at the top of the slide (sometimes called the "Besides" or "governing thought" headline technique) — a reader skimming only the five headlines should understand the entire argument without reading any supporting content.
+
+### 5.1 The one-sentence headline test
+
+A slide headline passes the test if it is a **specific, assertion-based sentence** rather than a generic topic label. The quickest way to tell the difference: a topic label describes *what the slide is about*; an assertion-based headline tells the reader *what to conclude*, before they've looked at anything else on the slide.
+
+| Vague headline (topic label) | Specific headline (assertion) |
+|---|---|
+| "Evaluation platform update" | "Evaluation platform build is on track for Q2 launch, pending one open risk" |
+| "Infrastructure costs" | "Caching redesign will cut infrastructure spend by 18% within two quarters" |
+| "Customer feedback summary" | "4 of 5 regulated-industry prospects cite manual evaluation as their top adoption blocker" |
+| "Risk considerations" | "Execution risk is manageable; demand risk from the market-expansion alternative is not" |
+
+**How to apply it:** draft your slide headline, then ask "if someone read only this sentence, would they know what I want them to believe or do?" If the honest answer is "no, they'd just know the topic," rewrite it as a direct claim with a specific noun, number, or recommendation in it. This single discipline — practiced across all five slides — is usually the fastest way to turn a mediocre deck into a sharp one.
 
 ---
 
@@ -159,15 +161,19 @@ flowchart LR
 
 Record yourself delivering the five-slide presentation, then self-evaluate honestly against these dimensions:
 
-| Dimension | Self-evaluation question |
-|---|---|
-| **Clarity** | Could someone unfamiliar with the project follow the argument on a single listen? |
-| **Structure** | Did you lead with the conclusion/recommendation, pyramid-style, rather than building up to it? |
-| **Confidence** | Did you state the recommendation directly, without excessive hedging ("I think maybe...", "possibly...")? |
-| **Conciseness** | Did you stay within 5 minutes without rushing? Cut anything that wasn't load-bearing for the argument. |
-| **Business relevance** | Did you consistently translate technical details into business outcomes (per Section 4), rather than lapsing into implementation detail? |
+![Self-evaluation rubric for the recorded presentation, listing five dimensions — clarity, structure, confidence, conciseness, and business relevance — each paired with its self-evaluation question](assets/week10-self-evaluation-rubric.png)
 
 **A useful technique: ***Made to Stick*'s "curse of knowledge."*** Once you know something well (the technical detail), it's hard to remember what it's like not to know it — this is why experts often over-explain mechanism and under-explain consequence to a non-expert audience. Reviewing your own recording is one of the fastest ways to catch this in yourself.
+
+### 6.1 Diagnosing the curse of knowledge in your own recording
+
+The diagram below makes the mechanism concrete: starting from "what the expert knows," the failure branches in two predictable directions — one toward **over-explaining** the mechanism because it feels important and hard-won to the speaker, and one toward **under-explaining** the business consequence because it feels too obvious to the speaker to be worth stating explicitly (even though it is precisely what the audience needs to hear).
+
+![Branch diagram of the curse of knowledge: "what the expert knows" branches into "over-explained mechanism/implementation detail" with the corrective to cut it or move it to an appendix, and "under-explained business consequence" with the corrective to state the consequence first, explicitly](assets/week10-curse-of-knowledge.png)
+
+When reviewing your own recording, timestamp every moment you catch yourself doing either: narrating an implementation detail nobody asked for, or stating a fact without connecting it to "so this means X for the business." Both are fixable the moment you can see them — the hard part is noticing them in yourself without a prompt like this diagram.
+
+> **⚠️ Common Mistake:** Confusing *confidence* with *certainty-language padding*. Hedging ("I think maybe it could possibly help") is often an attempt to sound humble or careful, but it reads to executives as a lack of conviction in your own analysis. State the recommendation plainly, and reserve genuine uncertainty for where it actually exists (e.g., "the main open risk is X, which we'll know more about by Y date") rather than hedging the entire message.
 
 ---
 
@@ -191,6 +197,9 @@ Take one of your existing (or a realistic hypothetical) AI engineering projects 
 3. Rewrite this vague technical-to-business translation into a specific one: "Better monitoring will help the business."
 4. What is the "curse of knowledge," and how does it typically show up in a technical expert's executive presentation?
 5. In the five-slide structure, what's the test for whether a slide has "one main point"?
+6. Apply the one-sentence headline test: why does "Infrastructure costs" fail as a slide headline, and what makes "Caching redesign will cut infrastructure spend by 18% within two quarters" pass?
+7. What is the difference between leading with a direct recommendation and hedging ("I think maybe it could possibly help")? Why does hedging damage an executive's confidence in your analysis even when your underlying reasoning is sound?
+8. Going "down" the pyramid you ask "Why is that true?"; going "up" you ask "So what?" — apply the "So what?" test to this raw fact: "Our design partners asked for an audit-trail export feature." What's one sentence that answers "so what"?
 
 <details>
 <summary><b>Click to reveal answers</b></summary>
@@ -200,6 +209,9 @@ Take one of your existing (or a realistic hypothetical) AI engineering projects 
 3. E.g.: "Improved observability reduces the average time to detect and fix a production issue from 4 hours to 30 minutes, which lowers both engineering cost-to-serve and the risk of a customer-visible outage damaging renewal conversations."
 4. The curse of knowledge is the difficulty an expert has imagining what it's like *not* to know something they know deeply — it typically shows up as over-explaining mechanism/implementation detail and under-explaining the "so what" business consequence, because the mechanism feels obvious and important to the expert, while the consequence feels too obvious to state.
 5. A reader skimming only the slide's headline sentence (not the body/visual) should understand the one point being made — if the headline is generic ("Update on evaluation platform") rather than a specific assertion ("Evaluation platform build is on track for Q2 launch, pending one open risk"), the slide likely contains more than one point or no clear point at all.
+6. "Infrastructure costs" is a topic label — it tells the reader what the slide discusses, not what to conclude. "Caching redesign will cut infrastructure spend by 18% within two quarters" passes because it is a specific, falsifiable assertion with a mechanism (caching redesign), a number (18%), and a timeframe (two quarters) — a reader learns the conclusion without reading further.
+7. A direct recommendation states your analytical conclusion plainly and lets any genuine uncertainty be named specifically (e.g., naming the one open risk and when it resolves); hedging the entire message signals that the speaker isn't confident in their own analysis, which makes executives trust the recommendation less even if the underlying reasoning is actually sound — uncertainty should be scoped and specific, not blanket.
+8. E.g.: "So this means regulated-industry prospects will not consider us audit-ready — and therefore not purchasable — without this feature, directly affecting whether the €150,000/year in projected ARR actually materializes."
 
 </details>
 

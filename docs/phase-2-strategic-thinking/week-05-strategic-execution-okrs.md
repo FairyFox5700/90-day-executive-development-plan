@@ -24,12 +24,7 @@
 
 Week 4 established the **what and why** (diagnosis, guiding policy, coherent actions). This week covers the **how we'll know it's working** — the measurement and execution layer.
 
-```mermaid
-flowchart LR
-    S["Strategy\n(Week 4)"] --> O["Objectives\n(qualitative, inspiring,\ntime-bound)"]
-    O --> KR["Key Results\n(quantitative, measurable,\nverifiable)"]
-    KR --> I["Initiatives\n(the actual projects/work\nthat moves the KRs)"]
-```
+![Flow diagram showing the progression from Strategy down to Objectives, down to Key Results, down to Initiatives, each box annotated with a short description of its characteristics](assets/week05-strategy-to-okrs-flow.png)
 
 ### 1.1 Anatomy of a good OKR
 
@@ -41,17 +36,26 @@ flowchart LR
 
 **Common OKR mistake:** writing key results that are actually just a list of tasks ("ship feature X," "launch campaign Y"). A task being completed is not the same as an outcome being achieved — a feature can ship and move zero customer behavior. Good key results measure the *outcome*, and initiatives are the *bets* on how to get there.
 
-| ❌ Task disguised as a Key Result | ✅ True outcome-based Key Result |
-|---|---|
-| "Ship the new onboarding flow" | "Increase self-serve signup-to-active-customer conversion from 12% to 20%" |
-| "Launch enterprise pricing tier" | "Close 5 enterprise contracts at the new pricing tier" |
-| "Hire 3 sales reps" | "Generate €150,000 in net-new ARR from outbound sales" |
+![Side-by-side comparison table of three task-disguised-as-key-result examples against their corresponding true outcome-based key result equivalents](assets/week05-task-vs-outcome-kr.png)
+
+### 1.2 Sandbagging vs. Sniping — Two Common OKR-Setting Anti-Patterns
+
+Beyond the "task disguised as a KR" mistake, two subtler anti-patterns show up almost every planning cycle, and they pull in opposite directions:
+
+- **Sandbagging** — deliberately setting a target you are already confident you'll hit (or have nearly hit already), so the team looks good at review time with minimal risk. A sales leader who sets "close 5 enterprise contracts" when the team already has 4 in late-stage negotiation is sandbagging — the KR measures almost nothing about future effort. The tell: a KR that would be achieved even if the team did *less* work than last quarter.
+- **Sniping** — setting a target so aggressive it's effectively a lottery ticket, often to appear ambitious to leadership or to pre-justify an eventual miss as "ambitious stretch goals." The tell: a KR that requires several independent best-case assumptions to simultaneously hold true, with no credible plan behind it — it was chosen for how it sounds in a review meeting, not because anyone believes it's achievable.
+
+Both anti-patterns have the same root cause: OKRs are being set to manage *perception of the team*, rather than to genuinely calibrate effort against a real diagnosis. The practical defense is the same question asked from Week 4: can you explain *why* this specific number, given this specific diagnosis and this specific set of initiatives — not "it sounded about right" or "it's what we said we'd do last year." A healthy OKR typically has roughly a 50–70% chance of being fully hit if the team executes well; much higher than that and you're sandbagging, much lower and you're sniping.
 
 ---
 
 ## 2. Worked Example — VerifAI's Annual Strategy and OKRs
 
 Continuing the kernel from Week 4 (focus on regulated-industry agent evaluation), here is a full annual OKR set.
+
+![Branch diagram showing VerifAI's Annual OKRs root node branching into three objectives: Product-Market Fit with 3 key results about design partners NPS and net revenue retention; Reliable Platform with 3 key results about uptime latency and SOC 2 audit; and Repeatable Acquisition with 3 key results about CAC payback qualified leads and sales playbook](assets/week05-annual-okrs-branches.png)
+
+This diagram is a one-glance summary of the full annual bet: three objectives, each anchored by exactly three verifiable key results. Before reading the detailed tables below, use this picture to sanity-check the overall shape of the plan — if your own company's OKR set can't be summarized this cleanly in one diagram, that's usually a sign there are too many objectives, or that some "key results" are really just task lists in disguise.
 
 ### Objective 1: Achieve product-market fit in regulated-industry agent evaluation
 
@@ -94,12 +98,7 @@ Continuing the kernel from Week 4 (focus on regulated-industry agent evaluation)
 
 ### Dependency map across objectives
 
-```mermaid
-flowchart TD
-    O1["Obj 1: Product-Market Fit"] -->|"depends on"| O2["Obj 2: Reliable Platform\n(uptime/latency/SOC2 needed\nto win regulated customers)"]
-    O1 -->|"feeds"| O3["Obj 3: Repeatable Acquisition\n(design partners become\nreference customers)"]
-    O2 -->|"blocks"| O1
-```
+![Flow diagram showing the objective dependency chain: Obj 2 Reliable Platform as a prerequisite for enterprise trust, feeding into Obj 1 Product-Market Fit which is blocked without platform trust, which in turn feeds Obj 3 Repeatable Acquisition via reference customers](assets/week05-objective-dependency-chain.png)
 
 This diagram matters because it reveals a real **resourcing conflict**: the same engineering team is needed for both design-partner feature requests (Objective 1) and platform reliability/SOC 2 work (Objective 2). A credible annual plan must name this conflict explicitly and decide a sequencing or hiring response — rather than pretending both objectives can be fully resourced simultaneously with the current headcount.
 
@@ -115,12 +114,19 @@ This diagram matters because it reveals a real **resourcing conflict**: the same
 
 **Why this distinction matters operationally:** a management team that only tracks lagging indicators (like quarterly ARR) finds out they're off-track *after* the quarter is already lost. Tracking the right leading indicators (like weekly qualified-lead volume, or design-partner call cadence) lets you intervene **while there's still time to change the outcome.**
 
-```mermaid
-flowchart LR
-    L1["Leading Indicator\n(e.g. qualified leads/week)"] -->|"predicts, with lag"| LG["Lagging Indicator\n(e.g. quarterly ARR)"]
-    L1 -->|"actionable NOW"| ACT["Course-correct\nthis week"]
-    LG -->|"only visible AFTER\nthe period ends"| TOO_LATE["Too late to change\nthis period's result"]
-```
+![Line chart over a 12-week quarter showing two series: a weekly leading indicator of qualified leads per week trending steadily upward from 8 to 24, and a lagging indicator of cumulative quarter ARR that stays flat at zero until it jumps to 32 thousand euros only at week 12 when the quarter closes](assets/week05-leading-lagging-indicators.png)
+
+**A concrete illustrative scenario for reading this chart:** imagine the qualified-leads-per-week line (leading indicator) rising steadily from 8 in week 1 to 24 by week 12 — a clear, visible, actionable upward trend by around week 4 or 5. Meanwhile the cumulative-quarter-ARR line (lagging indicator) reports exactly €0 for eleven straight weeks, because enterprise deals in the regulated-industry pipeline take the full quarter to close, and only "land" — all at once — in week 12, when it confirms €32k of new ARR. A team watching *only* the ARR line has no information at all until the quarter is essentially over; a team watching the leads line could have noticed a dip or plateau in week 3 or 4 and adjusted outbound effort immediately, days or weeks before it would have shown up in ARR. This is precisely why leading indicators earn a place in a weekly review even though the lagging indicator is the number that ultimately "counts."
+
+---
+
+> ⚠️ **Common Mistakes with OKRs**
+>
+> - **Writing tasks and calling them Key Results.** Covered above — the single most common failure, and the easiest to self-audit by asking "could this be 100% complete and move zero customer behavior?"
+> - **Sandbagging or sniping targets** (see Section 1.2) — both quietly convert OKRs from a calibration tool into a performance-theater exercise.
+> - **Too many objectives.** Three well-chosen objectives with three Key Results each (as in VerifAI's example) is already a stretch for most organizations to resource; seven or eight objectives usually means nothing is actually prioritized.
+> - **Only reviewing OKRs once a quarter.** By the time a quarterly review reveals a miss, there is no time left in the quarter to course-correct — see the cadence pyramid in Section 6 below.
+> - **Treating the Key Result as untouchable even when the initiative clearly isn't working.** Initiatives should be swapped freely mid-quarter if they aren't moving the KR; the KR itself should only change if the underlying strategic diagnosis has genuinely changed.
 
 ---
 
@@ -154,7 +160,18 @@ With limited engineering and go-to-market capacity, not every good idea can be f
 | 9 | New market expansion (non-regulated verticals) | 2 | 2 | 2 | 2 | 2 | 1 | **11** |
 | 10 | Reduce cloud infra cost (margin improvement) | 3 | 1 | 4 | 4 | 5 | 3 | **20** |
 
-**Reading the result:** Projects 6 and 8 (design-partner audit export, sales playbook documentation) score highest — both are cheap/fast, low-risk, and tightly aligned with the regulated-industry strategy. Project 9 (non-regulated market expansion) scores lowest, consistent with Week 4's strategic diagnosis that this isn't yet the right bet. This is exactly the kind of explicit, defensible prioritization that should drive the roadmap — not whichever stakeholder has the most political capital that quarter.
+![Horizontal bar chart of the 10-project prioritization matrix total scores sorted in descending order, with the top two scores shown in green for fund these, the bottom score shown in coral for defer this, and the remaining scores shown in grey](assets/week05-prioritization-scores.png)
+
+**Reading the result:** Projects 6 and 8 (design-partner audit export, sales playbook documentation) score highest — both are cheap/fast, low-risk, and tightly aligned with the regulated-industry strategy. Project 9 (non-regulated market expansion) scores lowest, consistent with Week 4's strategic diagnosis that this isn't yet the right bet. This is exactly the kind of explicit, defensible prioritization that should drive the roadmap — not whichever stakeholder has the most political capital that quarter. Notice also that the chart deliberately highlights only the clear winners and the clear loser; the middle of the pack (scores 16–21) is intentionally left grey, because small score differences in that range shouldn't be over-interpreted as precise rankings — the scoring model is a forcing function for discussion, not a formula precise to the single point.
+
+### 4.3 Mid-Quarter OKR Check-In — A Worked Example
+
+Halfway through the quarter (week 6 of 12), suppose the team reviews KR2 under Objective 2 ("reduce average evaluation latency from 8s to under 2s") and finds latency currently sitting at 6.5s — barely moved from the 8s starting point, well behind the pace needed to hit 2s by quarter-end. Here is the concrete sequence a disciplined team follows:
+
+1. **Diagnose before reacting.** Is the KR off-track because the *initiative* chosen (e.g., a caching layer rewrite) isn't working, or because the *target* itself was never realistic given current resourcing? These require different responses.
+2. **If the initiative is the problem:** change the initiative, not the KR. For example, abandon the caching rewrite in favor of a narrower, faster win (e.g., batching evaluation calls), and redeploy the same engineers — the 2s commitment stays intact.
+3. **If the target itself was unrealistic:** say so explicitly, in writing, at the check-in — don't quietly let the quarter end with a miss nobody acknowledged. A credible team might revise down to "4s by quarter-end, with a committed plan to reach 2s next quarter" — this is not the same as moving the goalposts after the fact; it is naming a planning error honestly, mid-course, while there's still time to act on the correction.
+4. **Never just hope.** "We'll probably catch up" with no changed initiative and no changed resourcing is the single most common failure mode at the halfway check-in — if nothing about the plan changes, the second half of the quarter will look exactly like the first half.
 
 ---
 
@@ -167,6 +184,16 @@ A mature strategic plan names its trade-offs directly rather than implying "we c
 | Depth vs. breadth of customer segments | Deep focus on regulated industries | Broader, faster-growing but lower-trust segments (e.g., consumer AI startups) |
 | Platform investment vs. feature velocity | SOC 2 + latency work funded this year | Some customer-requested features will wait, even if vocal customers are unhappy |
 | Sales hiring vs. runway | Fund 2 sales hires conservatively | Can't yet afford a full outbound team — growth will be slower in exchange for capital efficiency |
+
+---
+
+## 6. The OKR Review Cadence
+
+OKRs fail almost as often from a broken *review rhythm* as from badly-written Key Results. Each cadence layer below answers a different question and catches different kinds of drift — skipping a layer (especially the weekly one) is how teams discover a missed quarter only when it's already over.
+
+![Pyramid diagram of the OKR review cadence from top to bottom: Weekly tactical check-ins on leading indicators, Monthly operational review of key result progress, Quarterly OKR grading and re-planning, Annual strategy refresh and objective reset](assets/week05-cadence-pyramid.png)
+
+Read this pyramid as a nesting structure, not a strict hierarchy of importance: the **weekly** layer is where leading indicators are inspected and tactical course-corrections happen (as in the Section 4.3 worked example above); the **monthly** layer rolls those weeks up into a progress check against each Key Result's target trajectory; the **quarterly** layer is where OKRs are formally graded (commonly 0.0–1.0, with 0.6–0.7 considered a healthy, well-calibrated hit for an ambitious OKR) and the next quarter's OKRs are set; and the **annual** layer is where the Week 4 strategic kernel itself is revisited — not just the OKRs under it. A team that only ever meets at the quarterly layer is, by construction, incapable of catching an off-track KR with enough runway left in the quarter to fix it.
 
 ---
 
@@ -198,6 +225,9 @@ Then build a **prioritization matrix for ten potential projects** using the six 
 3. Why should initiatives (not key results) be the thing that changes when something isn't working?
 4. In the worked prioritization table, why did "New market expansion" score lowest despite being a legitimate growth idea?
 5. Name one real trade-off your own team/organization is implicitly making without stating it explicitly.
+6. What is the difference between "sandbagging" and "sniping" an OKR target, and what single question helps you catch both?
+7. A Key Result is at 6.5s against an 8s-to-2s latency target, halfway through the quarter. Walk through the correct sequence of steps before deciding whether to change the initiative, the target, or neither.
+8. Why does only reviewing OKRs once a quarter make the mid-quarter check-in in Section 4.3 impossible, and which cadence layer is specifically responsible for catching an off-track KR while there's still time to act?
 
 <details>
 <summary><b>Click to reveal answers</b></summary>
@@ -207,6 +237,9 @@ Then build a **prioritization matrix for ten potential projects** using the six 
 3. Because the key result represents the *outcome you're committed to*; if an initiative isn't moving that outcome, the fix is to try a different initiative, not to quietly redefine success. Changing the KR itself erodes the discipline OKRs are meant to enforce.
 4. Low strategic alignment with the diagnosed guiding policy (regulated-industry focus from Week 4), low business impact given current stage, and high risk relative to proven, higher-scoring alternatives — opportunity cost again: capacity spent here is capacity not spent on higher-confidence bets.
 5. Any honest, specific answer is valid — the goal is practising the habit of naming trade-offs rather than pretending resources are unlimited.
+6. Sandbagging is setting a target you're already confident you'll hit with minimal effort (it would be met even with less work than last period); sniping is setting a target so aggressive it requires multiple best-case assumptions to simultaneously hold, chosen more to sound ambitious than to be achievable. The diagnostic question: "would this target still require genuinely more/better effort than we're already putting in, and do we have a credible (not lottery-ticket) plan to hit it?"
+7. First diagnose whether the initiative (e.g. a caching rewrite) isn't working, or whether the original target was never realistic given resourcing — these require different fixes. If it's the initiative, swap it for a different approach while keeping the 2s commitment. If the target itself was unrealistic, say so explicitly in writing at the check-in and propose a revised, honest interim target with a credible plan to still reach the original goal later — rather than silently hoping the second half of the quarter looks different from the first with no actual change.
+8. A quarterly-only cadence means the team only learns a KR is off-track after the quarter has already ended, by which point there is zero time left to influence that quarter's result. The **weekly** layer of the cadence pyramid is specifically responsible for catching drift early enough that a course-correction (changed initiative, reallocated effort) can still change the outcome.
 
 </details>
 

@@ -4,6 +4,10 @@
 
 **Objective:** Improve your ability to make high-impact decisions with incomplete information and understand their long-term consequences.
 
+![Flow diagram summarizing Week 12's core framework: Expected Value plus Risk Assessment plus Reversibility leads to Better Decisions](assets/week12-framework-hero.png)
+
+Every tool in this capstone week — expected value, risk assessment, and the reversible/irreversible ("two-way door" / "one-way door") test — combines into a single practical habit: weigh the probability-adjusted upside against the downside, size the risk, and calibrate how much process and speed the decision actually deserves. The detailed lesson below works through each piece with worked examples before bringing them together in a structured crisis simulation and a framework for judging decisions independently of their outcomes.
+
 > 📖 **Full detailed lesson** (diagrams, worked examples, self-tests): [Week 12](week-12-decision-making-crisis.md)
 
 ---
